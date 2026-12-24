@@ -531,7 +531,7 @@
       //    若設為 'frost' 則維持純銀白冰雪；完成後右下角「換冰雪／換紅金」按鈕隨時可即時重演上色變換！
       defaultTheme: 'crimson',
 
-      // 3. 自訂背景音樂（與 index.html 放同一層，開啟或點擊畫面後自動循環播放）
+      // 3. 自訂背景音樂（與 index.html 放同一層，點開開場按鈕進入後自動淡入循環播放）
       musicUrl: './christmas-bgm.mp3', // 與 index.html 同層的專屬聖誕音樂（自動循環播放）；留空 '' 則改用內建風鈴
       musicVolume: 0.85,
       autoPlayMusicOnIgnite: true,
@@ -919,7 +919,7 @@ santa.glide_across(night_sky)
           [392.00, 493.88, 587.33, 783.99]
         ];
         this._onUnlockGesture = () => {
-          this.tryPlayBgm(false);
+          if (this.enabled) this.tryPlayBgm(false);
         };
 
         const url = CONFIG.musicUrl ? CONFIG.musicUrl.trim() : '';
@@ -944,9 +944,7 @@ santa.glide_across(night_sky)
             if (!this.bgm.paused && !this.bgm.muted) this.disarmUnlockListeners();
           });
 
-          // 頁面開啟時先嘗試直接自動播放；若遭瀏覽器策略暫緩，則在第一次點擊／觸控畫面時無縫開始播放
-          this.armUnlockListeners();
-          this.tryPlayBgm(true);
+          // 僅預載音檔，保持靜音待機，直到點擊開場按鈕進入後才開始循環播放
         }
 
         document.addEventListener('visibilitychange', () => {
