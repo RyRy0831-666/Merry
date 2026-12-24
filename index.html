@@ -285,113 +285,6 @@
     }
 
     /* ============================================================
-       右上角極簡音樂開關（播放時為精巧圓鈕，靜音時清晰提示可點開聆聽）
-       ============================================================ */
-    #sound-toggle {
-      position: fixed;
-      top: max(16px, env(safe-area-inset-top, 16px));
-      right: max(16px, env(safe-area-inset-right, 16px));
-      z-index: 25;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 224, 164, 0.34);
-      background: rgba(10, 14, 30, 0.56);
-      color: rgba(255, 245, 224, 0.94);
-      font-family: inherit;
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-      cursor: pointer;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.42), inset 0 0 12px rgba(255, 214, 140, 0.08);
-      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.22s ease, padding 0.3s ease, opacity 0.3s ease;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    #sound-toggle:hover {
-      background: rgba(24, 30, 56, 0.76);
-      border-color: rgba(255, 228, 172, 0.62);
-      transform: translateY(-1px);
-    }
-
-    #sound-toggle:active {
-      transform: scale(0.96);
-    }
-
-    #sound-toggle:focus-visible {
-      outline: 2px solid rgba(255, 224, 152, 0.9);
-      outline-offset: 3px;
-    }
-
-    #sound-toggle svg {
-      width: 19px;
-      height: 19px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    #sound-toggle .sound-label {
-      white-space: nowrap;
-      line-height: 1;
-    }
-
-    #sound-toggle.is-playing {
-      width: 44px;
-      padding: 0;
-      opacity: 0.78;
-      border-color: rgba(255, 224, 164, 0.28);
-    }
-
-    #sound-toggle.is-playing:hover {
-      opacity: 1;
-    }
-
-    #sound-toggle.is-playing .sound-label,
-    #sound-toggle.is-playing .icon-sound-off,
-    #sound-toggle.is-muted .icon-sound-on {
-      display: none;
-    }
-
-    #sound-toggle.is-muted .icon-sound-off,
-    #sound-toggle.is-playing .icon-sound-on {
-      display: block;
-    }
-
-    #sound-toggle.is-muted.needs-attention {
-      border-color: rgba(255, 212, 134, 0.68);
-      background: rgba(34, 18, 32, 0.76);
-      box-shadow: 0 0 22px rgba(255, 198, 110, 0.28), 0 6px 20px rgba(0, 0, 0, 0.48);
-      animation: soundPulse 2.4s ease-in-out infinite;
-    }
-
-    body.theme-frost #sound-toggle {
-      border-color: rgba(196, 228, 255, 0.36);
-      color: rgba(238, 248, 255, 0.94);
-    }
-
-    body.theme-frost #sound-toggle.is-muted.needs-attention {
-      border-color: rgba(186, 226, 255, 0.72);
-      background: rgba(14, 28, 52, 0.76);
-      box-shadow: 0 0 22px rgba(150, 214, 255, 0.28), 0 6px 20px rgba(0, 0, 0, 0.48);
-    }
-
-    @keyframes soundPulse {
-      0%, 100% {
-        box-shadow: 0 0 14px rgba(255, 198, 110, 0.22), 0 6px 20px rgba(0, 0, 0, 0.45);
-      }
-      50% {
-        box-shadow: 0 0 26px rgba(255, 212, 138, 0.46), 0 6px 20px rgba(0, 0, 0, 0.45);
-      }
-    }
-
-    /* ============================================================
        WebGL 錯誤提示對話框
        ============================================================ */
     #fallback-notice {
@@ -539,8 +432,7 @@
       .intro-title,
       .ignite-btn::after,
       #greeting-svg.is-finished,
-      .code-scroll,
-      #sound-toggle.is-muted.needs-attention {
+      .code-scroll {
         animation: none;
       }
     }
@@ -609,23 +501,8 @@
     <div id="greeting-sub" class="greeting-sub">祝我最喜歡的人，也是我最討厭的人聖誕快樂</div>
   </div>
 
-  <!-- 背景音樂元素（支援循環播放與手機瀏覽器穩定解鎖） -->
-  <audio id="bgm-audio" preload="auto" loop playsinline></audio>
-
-  <!-- 右上角極簡聲音開關：靜音或被瀏覽器阻擋播放時可隨時點此開啟音樂 -->
-  <button id="sound-toggle" class="is-muted" type="button" aria-pressed="false" aria-label="開啟背景音樂">
-    <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-    </svg>
-    <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <line x1="22" y1="9" x2="16" y2="15"></line>
-      <line x1="16" y1="9" x2="22" y2="15"></line>
-    </svg>
-    <span class="sound-label">開啟音樂</span>
-  </button>
+  <!-- 背景音樂元素（與 index.html 同層，自動循環播放） -->
+  <audio id="bgm-audio" src="./christmas-bgm.mp3" preload="auto" loop playsinline></audio>
 
   <!-- WebGL 無法啟動時的繁體中文提示 -->
   <div id="fallback-notice" role="alertdialog" aria-modal="true" aria-labelledby="notice-heading">
@@ -654,8 +531,8 @@
       //    若設為 'frost' 則維持純銀白冰雪；完成後右下角「換冰雪／換紅金」按鈕隨時可即時重演上色變換！
       defaultTheme: 'crimson',
 
-      // 3. 自訂背景音樂（將 mp3 / m4a 放同資料夾或填入網址，點擊「點擊點亮」會自動淡入循環播放）
-      musicUrl: './music/christmas-bgm.mp3', // 已設定為你的專屬聖誕音樂（自動循環播放）；留空 '' 則改用內建風鈴
+      // 3. 自訂背景音樂（與 index.html 放同一層，開啟或點擊畫面後自動循環播放）
+      musicUrl: './christmas-bgm.mp3', // 與 index.html 同層的專屬聖誕音樂（自動循環播放）；留空 '' 則改用內建風鈴
       musicVolume: 0.85,
       autoPlayMusicOnIgnite: true,
 
@@ -713,7 +590,6 @@
       penSparkCanvas: document.getElementById('pen-spark-canvas'),
       greetingSub: document.getElementById('greeting-sub'),
       bgmAudio: document.getElementById('bgm-audio'),
-      soundToggle: document.getElementById('sound-toggle'),
       fallbackNotice: document.getElementById('fallback-notice'),
       noticeMessage: document.getElementById('notice-message'),
       btnUse2D: document.getElementById('btn-use-2d')
@@ -1023,16 +899,15 @@ santa.glide_across(night_sky)
     const calligraphy = new CalligraphyWriter();
 
     /* =========================================================================
-       音效與自訂音樂引擎（CONFIG.musicUrl 支援循環播放、iOS 靜音修復與一鍵開啟）
+       音效與自訂音樂引擎（無介面干擾、自動解鎖與無限循環播放）
        ========================================================================= */
     class WinterAudioEngine {
       constructor() {
         this.ctx = null;
         this.masterGain = null;
         this.enabled = false;
-        this.userMuted = false;
-        this.hasIgnited = false;
         this.wasPlayingBeforeHide = false;
+        this.unlockArmed = false;
         this.melodyTimer = null;
         this.stepIdx = 0;
         this.bgm = null;
@@ -1043,72 +918,71 @@ santa.glide_across(night_sky)
           [349.23, 440.00, 523.25, 659.25],
           [392.00, 493.88, 587.33, 783.99]
         ];
-        if (CONFIG.musicUrl && CONFIG.musicUrl.trim()) {
+        this._onUnlockGesture = () => {
+          this.tryPlayBgm(false);
+        };
+
+        const url = CONFIG.musicUrl ? CONFIG.musicUrl.trim() : '';
+        if (url) {
           this.bgm = dom.bgmAudio || new Audio();
-          this.bgm.src = CONFIG.musicUrl.trim();
+          if (this.bgm.getAttribute('src') !== url) this.bgm.src = url;
           this.bgm.loop = true;
           this.bgm.playsInline = true;
           this.bgm.preload = 'auto';
           this.bgm.muted = false;
-          this.bgm.volume = Math.max(0, Math.min(1, CONFIG.musicVolume));
+          try { this.bgm.volume = Math.max(0, Math.min(1, CONFIG.musicVolume)); } catch (_) { }
 
-          // 雙重循環保險：除原生 loop=true 外，若行動裝置 WebView 仍觸發 ended 也立即從頭接續播放
+          // 雙重循環保險：原生 loop=true 之外，若行動裝置 WebView 仍觸發 ended 也立即從頭接續播放
           this.bgm.addEventListener('ended', () => {
-            if (this.enabled && !this.userMuted) {
+            if (this.enabled) {
               this.bgm.currentTime = 0;
               this.bgm.muted = false;
-              this.bgm.play().catch(() => this.syncUi());
+              this.bgm.play().catch(() => this.armUnlockListeners());
             }
           });
-          this.bgm.addEventListener('play', () => this.syncUi());
-          this.bgm.addEventListener('pause', () => this.syncUi());
-          this.bgm.addEventListener('volumechange', () => this.syncUi());
-          this.bgm.addEventListener('error', () => this.syncUi());
-        }
-
-        if (dom.soundToggle) {
-          dom.soundToggle.addEventListener('pointerdown', (e) => e.stopPropagation());
-          dom.soundToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            this.toggleFromUser();
+          this.bgm.addEventListener('playing', () => {
+            if (!this.bgm.paused && !this.bgm.muted) this.disarmUnlockListeners();
           });
+
+          // 頁面開啟時先嘗試直接自動播放；若遭瀏覽器策略暫緩，則在第一次點擊／觸控畫面時無縫開始播放
+          this.armUnlockListeners();
+          this.tryPlayBgm(true);
         }
 
         document.addEventListener('visibilitychange', () => {
           if (!this.bgm) return;
           if (document.hidden) {
-            this.wasPlayingBeforeHide = this.isAudible();
+            this.wasPlayingBeforeHide = this.enabled && !this.bgm.paused;
             if (this.wasPlayingBeforeHide) {
               clearInterval(this.fadeTimer);
               this.bgm.pause();
             }
-          } else if (this.wasPlayingBeforeHide && this.enabled && !this.userMuted) {
+          } else if (this.wasPlayingBeforeHide && this.enabled) {
             this.wasPlayingBeforeHide = false;
             this.bgm.muted = false;
-            this.bgm.play().then(() => { this.fadeBgmTo(CONFIG.musicVolume); this.syncUi(); }).catch(() => this.syncUi());
+            this.bgm.play()
+              .then(() => this.fadeBgmTo(CONFIG.musicVolume))
+              .catch(() => this.armUnlockListeners());
           }
         });
-
-        this.syncUi();
       }
 
-      isAudible() {
-        if (this.bgm) {
-          return this.enabled && !this.userMuted && !this.bgm.paused && !this.bgm.muted && this.bgm.volume > 0.001;
-        }
-        return this.enabled && !this.userMuted;
+      armUnlockListeners() {
+        if (this.unlockArmed) return;
+        this.unlockArmed = true;
+        window.addEventListener('pointerdown', this._onUnlockGesture, { capture: true, passive: true });
+        window.addEventListener('touchstart', this._onUnlockGesture, { capture: true, passive: true });
+        window.addEventListener('click', this._onUnlockGesture, { capture: true, passive: true });
+        window.addEventListener('keydown', this._onUnlockGesture, { capture: true, passive: true });
       }
 
-      syncUi() {
-        const btn = dom.soundToggle;
-        if (!btn) return;
-        const playing = this.isAudible();
-        btn.classList.toggle('is-playing', playing);
-        btn.classList.toggle('is-muted', !playing);
-        btn.classList.toggle('needs-attention', !playing && this.hasIgnited);
-        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-        btn.setAttribute('aria-label', playing ? '靜音背景音樂' : '開啟背景音樂');
-        btn.title = playing ? '點此靜音' : '點此開啟音樂';
+      disarmUnlockListeners() {
+        if (!this.unlockArmed) return;
+        this.unlockArmed = false;
+        window.removeEventListener('pointerdown', this._onUnlockGesture, true);
+        window.removeEventListener('touchstart', this._onUnlockGesture, true);
+        window.removeEventListener('click', this._onUnlockGesture, true);
+        window.removeEventListener('keydown', this._onUnlockGesture, true);
       }
 
       ensureContext() {
@@ -1124,13 +998,12 @@ santa.glide_across(night_sky)
         return true;
       }
 
-      // 採固定步數淡入淡出：即使在 iOS Safari（audio.volume 唯讀）也能穩定結束並正確靜音／暫停
-      fadeBgmTo(targetVol, onComplete) {
+      fadeBgmTo(targetVol) {
         if (!this.bgm) return;
         clearInterval(this.fadeTimer);
         const clampedTarget = Math.max(0, Math.min(1, targetVol));
         const startVol = Number.isFinite(this.bgm.volume) ? this.bgm.volume : clampedTarget;
-        const totalSteps = clampedTarget > 0.001 ? 12 : 8;
+        const totalSteps = clampedTarget > 0.001 ? 10 : 8;
         let step = 0;
         this.fadeTimer = setInterval(() => {
           step += 1;
@@ -1145,41 +1018,45 @@ santa.glide_across(night_sky)
               this.bgm.muted = true;
               this.bgm.pause();
             }
-            if (onComplete) onComplete();
-            this.syncUi();
           }
         }, 35);
       }
 
+      tryPlayBgm(silentTry = false) {
+        if (!this.bgm) return;
+        this.enabled = true;
+        this.bgm.loop = true;
+        this.bgm.muted = false;
+
+        if (!this.bgm.paused) {
+          this.fadeBgmTo(CONFIG.musicVolume);
+          this.disarmUnlockListeners();
+          return;
+        }
+
+        clearInterval(this.fadeTimer);
+        try { this.bgm.volume = Math.min(0.22, CONFIG.musicVolume); } catch (_) { }
+        const playPromise = this.bgm.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              this.fadeBgmTo(CONFIG.musicVolume);
+              this.disarmUnlockListeners();
+            })
+            .catch(() => {
+              if (!silentTry) this.armUnlockListeners();
+            });
+        } else {
+          this.fadeBgmTo(CONFIG.musicVolume);
+          this.disarmUnlockListeners();
+        }
+      }
+
       setEnabled(flag) {
         this.enabled = flag;
-        this.userMuted = !flag;
-
         if (this.bgm) {
-          if (flag) {
-            clearInterval(this.fadeTimer);
-            this.bgm.loop = true;
-            this.bgm.muted = false;
-            try { this.bgm.volume = Math.min(0.12, CONFIG.musicVolume); } catch (_) { }
-            const playPromise = this.bgm.play();
-            if (playPromise && typeof playPromise.then === 'function') {
-              playPromise
-                .then(() => {
-                  if (!this.enabled) return;
-                  this.fadeBgmTo(CONFIG.musicVolume);
-                  this.syncUi();
-                })
-                .catch(() => {
-                  // 若遭瀏覽器自動播放限制阻擋，切回可點擊開啟狀態提示使用者
-                  this.enabled = false;
-                  this.syncUi();
-                });
-            } else {
-              this.fadeBgmTo(CONFIG.musicVolume);
-            }
-          } else {
-            this.fadeBgmTo(0);
-          }
+          if (flag) this.tryPlayBgm(false);
+          else this.fadeBgmTo(0);
         }
         if (flag) {
           if (this.ensureContext()) {
@@ -1196,24 +1073,17 @@ santa.glide_across(night_sky)
             this.masterGain.gain.setTargetAtTime(0.0, now, 0.22);
           }
         }
-        this.syncUi();
       }
 
-      toggleFromUser() {
-        // 若目前沒有聲音（含靜音、暫停或先前自動播放被擋），點擊即解除靜音並立刻播放
-        this.setEnabled(!this.isAudible());
-      }
-
-      toggle() { this.toggleFromUser(); }
+      toggle() { this.setEnabled(!this.enabled); }
 
       onIgniteGesture() {
-        this.hasIgnited = true;
         if (this.bgm && CONFIG.autoPlayMusicOnIgnite) {
-          if (!this.isAudible() && !this.userMuted) this.setEnabled(true);
+          this.setEnabled(true);
         } else if (!this.bgm) {
+          this.setEnabled(true);
           this.playIgniteChime();
         }
-        this.syncUi();
       }
 
       playChime(freq, duration = 2.4, volume = 0.14) {
